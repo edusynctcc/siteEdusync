@@ -1,11 +1,10 @@
-// Espera o HTML carregar antes de rodar qualquer coisa
+
 document.addEventListener("DOMContentLoaded", function () {
   var cabecalho = document.getElementById("cabecalho");
   var menuBotao = document.getElementById("menuBotao");
   var menu = document.getElementById("menu");
   var linksDoMenu = document.querySelectorAll(".menu__link");
 
-  /* ---------- 01. Menu hambúrguer ---------- */
 
   function menuEstaAberto() {
     return menu.classList.contains("menu--aberto");
@@ -52,10 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* ---------- 02. Seções que o menu acompanha ---------- */
-
-  // Só os links que apontam para uma seção desta página. O botão
-  // "Acessar o app" leva para fora, então fica de fora da lista.
+ 
   var secoes = [];
 
   linksDoMenu.forEach(function (link) {
@@ -77,8 +73,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (item.elemento.getBoundingClientRect().top <= linha) atual = item;
     });
 
-    // No fim da página, marca sempre a última (senão a última seção,
-    // que costuma ser curta, nunca chega a ser marcada)
+
     var fimDaPagina =
       window.innerHeight + window.scrollY >= document.body.scrollHeight - 2;
     if (fimDaPagina) atual = secoes[secoes.length - 1];
@@ -88,18 +83,16 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* ---------- 03. Sombra no cabeçalho ao rolar ---------- */
+
 
   function atualizarCabecalho() {
     if (!cabecalho) return;
     cabecalho.classList.toggle("cabecalho--rolado", window.scrollY > 20);
   }
 
-  /* ---------- 04. Um único ouvinte de rolagem ---------- */
+ 
 
-  // Dois ouvintes separados rodavam o dobro de vezes à toa. Aqui o
-  // navegador avisa uma vez e o requestAnimationFrame segura o trabalho
-  // até o próximo quadro, que é quando ele de fato vai desenhar.
+
   var aguardando = false;
 
   function aoRolar() {
@@ -117,7 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("resize", aoRolar);
   aoRolar(); // estado correto já no carregamento
 
-  /* ---------- 05. Animação de entrada ---------- */
+
 
   var elementos = document.querySelectorAll(
     ".secao__cabecalho, .dor, .card, .passo, .integrante, .tec-grupo",
